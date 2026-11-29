@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import './App.css'
 
 const EMAIL = 'jerichos.santur.contact@gmail.com'
@@ -10,9 +11,9 @@ const ONLINEJOBS_URL = 'https://www.onlinejobs.ph/jobseekers/info/5557776'
 
 const menuLinks = [
   { href: '#about', label: 'About' },
+  { href: '#work', label: 'Sample Work' },
   { href: '#services', label: 'Services' },
   { href: '#packages', label: 'Starter Packages' },
-  { href: '#work', label: 'Sample Work' },
   { href: '#credentials', label: 'Education & Credentials' },
   { href: '#tools', label: 'Tools I Use' },
   { href: '#process', label: 'How I Work' },
@@ -124,29 +125,26 @@ const samples = [
     link: 'https://trello.com/b/uHTBcChk/client-onboarding-project',
   },
   {
-    title: 'Slack team workspace',
-    desc: 'Organized channels for scheduling, urgent updates, and weekly reports, with key messages pinned.',
-    images: [
-      { src: '/slack-scheduling.png', alt: 'Slack #scheduling channel with a pinned daily schedule message' },
-      { src: '/slack-urgent.png', alt: 'Slack #urgent channel with a pinned call update' },
-      { src: '/slack-weekly-reports.png', alt: 'Slack #weekly-reports channel with a weekly update' },
-    ],
-  },
-  {
     title: 'Meeting agenda and notes',
     desc: 'A Zoom meeting agenda with decisions and action items, ready to send after the call.',
     link: 'https://docs.google.com/document/d/1BKPZQzQaQghciqOQHUjKOdhrQOIFTEULEiakWrsFewE/edit?usp=drivesdk',
   },
+  {
+    title: 'Slack team workspace',
+    desc: 'Organized channels for scheduling, urgent updates, and weekly reports, with key messages pinned.',
+    wide: true,
+    images: [
+      { src: '/slack-scheduling.png', alt: 'Slack #scheduling channel with a pinned daily schedule message (sample data)' },
+      { src: '/slack-urgent.png', alt: 'Slack #urgent channel with a pinned call update (sample data)' },
+      { src: '/slack-weekly-reports.png', alt: 'Slack #weekly-reports channel with a weekly update (sample data)' },
+    ],
+  },
 ]
 
-// Add certificates and courses as you earn them, for example:
-// { title: 'Google Project Management Certificate', meta: 'Coursera, 2026' }
 const credentials = [
   { title: 'BS Information Technology', meta: '4th year student, Philippines' },
 ]
 
-// Add real testimonials here. The section stays hidden while this list is empty.
-// Example: { quote: 'Jericho was fast and careful.', name: 'Client Name', role: 'Founder, Company' }
 const testimonials = []
 
 const steps = [
@@ -178,14 +176,14 @@ const faqs = [
   },
 ]
 
-// Start with the saved choice, or the device's light/dark setting if none is saved
 function getInitialTheme() {
+  let saved = null
   try {
-    const saved = localStorage.getItem('theme')
-    if (saved === 'light' || saved === 'dark') return saved
+    saved = localStorage.getItem('theme')
   } catch {
-    // storage unavailable, fall back to the device setting
+    saved = null
   }
+  if (saved === 'light' || saved === 'dark') return saved
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
@@ -263,7 +261,6 @@ export default function App() {
   const navRef = useRef(null)
   const buttonRef = useRef(null)
 
-  // Apply the theme to the page
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
   }, [theme])
@@ -274,7 +271,7 @@ export default function App() {
     try {
       localStorage.setItem('theme', next)
     } catch {
-      // storage unavailable, the choice just won't be remembered
+      return
     }
   }
 
@@ -303,7 +300,6 @@ export default function App() {
     }
   }, [menuOpen])
 
-  // Show the back-to-top button after scrolling, and clear the highlight at the very top
   useEffect(() => {
     const onScroll = () => {
       setShowTop(window.scrollY > 600)
@@ -314,7 +310,6 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Highlight the section the visitor is reading
   useEffect(() => {
     const sections = menuLinks
       .map((l) => document.getElementById(l.href.slice(1)))
@@ -343,11 +338,11 @@ export default function App() {
       <a className="skip" href="#main">Skip to content</a>
 
       <header className="nav" ref={navRef}>
-        <strong>Jericho S. Santur</strong>
+        <strong>Jericho Santur</strong>
 
         <nav aria-label="Main">
-          <a className={navClass('services')} href="#services" aria-current={activeId === 'services' ? 'true' : undefined}>Services</a>
           <a className={navClass('work')} href="#work" aria-current={activeId === 'work' ? 'true' : undefined}>Work</a>
+          <a className={navClass('services')} href="#services" aria-current={activeId === 'services' ? 'true' : undefined}>Services</a>
           <a className={navClass('faq')} href="#faq" aria-current={activeId === 'faq' ? 'true' : undefined}>FAQ</a>
           <a className={navClass('contact')} href="#contact" aria-current={activeId === 'contact' ? 'true' : undefined}>Contact</a>
 
@@ -398,12 +393,12 @@ export default function App() {
         <section className="hero">
           <img
             src="/jericho.jpg"
-            alt="Portrait of Jericho S. Santur"
+            alt="Portrait of Jericho Santur"
             className="photo"
             width="150"
             height="150"
           />
-          <h1>Jericho S. Santur</h1>
+          <h1>Hi, I'm Jericho Santur</h1>
           <p className="role">Executive Assistant</p>
           <p className="tagline">
             I handle the admin so founders, coaches, and small teams can focus on
@@ -437,6 +432,40 @@ export default function App() {
           </p>
         </section>
 
+        <section id="work">
+          <h2>Sample Work</h2>
+          <p className="lead">A look at the kind of deliverables I create.</p>
+          <p className="sample-note">
+            All samples use fictional names and mock data. No real client
+            information is shown.
+          </p>
+          <div className="grid">
+            {samples.map((s) => (
+              <article key={s.title} className={`card${s.wide ? ' wide' : ''}`}>
+                <span className="sample-tag">Sample</span>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+                {s.images && (
+                  <div className="shots">
+                    {s.images.map((img) => (
+                      <a key={img.src} href={img.src} target="_blank" rel="noopener noreferrer">
+                        <img src={img.src} alt={img.alt} loading="lazy" />
+                      </a>
+                    ))}
+                  </div>
+                )}
+                {s.link && (
+                  <p className="card-link">
+                    <a href={s.link} target="_blank" rel="noopener noreferrer">
+                      View sample
+                    </a>
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section id="services">
           <h2>Services</h2>
           <div className="grid">
@@ -453,7 +482,7 @@ export default function App() {
         <section id="packages">
           <h2>Starter Packages</h2>
           <p className="lead">Simple ways to work together. Quote after the call.</p>
-          <div className="grid">
+          <div className="grid grid-3">
             {packages.map((p) => (
               <article key={p.name} className="card">
                 <h3>{p.name}</h3>
@@ -476,35 +505,6 @@ export default function App() {
             >
               Book a Free Call
             </a>
-          </div>
-        </section>
-
-        <section id="work">
-          <h2>Sample Work</h2>
-          <p className="lead">A look at the kind of deliverables I create.</p>
-          <div className="grid">
-            {samples.map((s) => (
-              <article key={s.title} className="card">
-                <h3>{s.title}</h3>
-                <p>{s.desc}</p>
-                {s.images && (
-                  <div className="shots">
-                    {s.images.map((img) => (
-                      <a key={img.src} href={img.src} target="_blank" rel="noopener noreferrer">
-                        <img src={img.src} alt={img.alt} loading="lazy" />
-                      </a>
-                    ))}
-                  </div>
-                )}
-                {s.link && (
-                  <p className="card-link">
-                    <a href={s.link} target="_blank" rel="noopener noreferrer">
-                      View sample
-                    </a>
-                  </p>
-                )}
-              </article>
-            ))}
           </div>
         </section>
 
@@ -609,11 +609,12 @@ export default function App() {
               </a>
             )}
           </div>
+          <p className="reply-note">I reply within one business day.</p>
           <ContactForm />
         </section>
       </main>
 
-      <footer>© {new Date().getFullYear()} Jericho S. Santur</footer>
+      <footer>© {new Date().getFullYear()} Jericho Santur</footer>
 
       <button
         type="button"
@@ -624,6 +625,8 @@ export default function App() {
       >
         <span aria-hidden="true">↑</span>
       </button>
+
+      <Analytics />
     </>
   )
 }

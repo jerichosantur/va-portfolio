@@ -15,7 +15,6 @@
   --shadow: rgba(15, 23, 42, 0.08);
 }
 
-/* Dark theme: switched on by the theme button */
 :root[data-theme='dark'] {
   color-scheme: dark;
   --bg: #0b1120;
@@ -70,7 +69,6 @@ h2 { margin-bottom: 1rem; }
 }
 .skip:focus { left: 0; }
 
-/* Nav */
 .nav {
   position: sticky; top: 0; z-index: 50;
   display: flex; justify-content: space-between; align-items: center;
@@ -87,7 +85,6 @@ h2 { margin-bottom: 1rem; }
   border-bottom: 2px solid var(--accent);
 }
 
-/* Theme toggle and hamburger buttons */
 .menu-btn,
 .theme-btn {
   width: 44px; height: 44px;
@@ -103,7 +100,6 @@ h2 { margin-bottom: 1rem; }
 .menu-btn:hover,
 .theme-btn:hover { background: var(--hover); }
 
-/* Dropdown menu */
 .menu {
   position: absolute; top: 100%; left: 0; right: 0;
   list-style: none;
@@ -127,14 +123,12 @@ h2 { margin-bottom: 1rem; }
   font-weight: 700;
 }
 
-/* Desktop: show link row, hide hamburger and dropdown (theme button stays) */
 @media (min-width: 640px) {
   .nav-link { display: inline; }
   .menu-btn { display: none; }
   .menu { display: none; }
 }
 
-/* Hero */
 .hero { text-align: center; padding-top: 3rem; }
 .photo {
   display: block;
@@ -148,7 +142,6 @@ h2 { margin-bottom: 1rem; }
 .tagline { color: var(--muted); margin: 0.75rem auto 1rem; max-width: 480px; }
 .status { color: var(--success); font-size: 0.9rem; margin-bottom: 1rem; }
 
-/* Buttons */
 .buttons { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
 .buttons.left { justify-content: flex-start; margin-bottom: 1.5rem; }
 .btn {
@@ -162,9 +155,11 @@ h2 { margin-bottom: 1rem; }
 .btn.outline { background: transparent; color: var(--accent); }
 .btn.outline:hover { background: var(--hover); }
 
-/* Cards */
 .grid { display: grid; gap: 1rem; }
 @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+.grid-3 { grid-template-columns: 1fr; }
+@media (min-width: 720px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
 .card {
   background: var(--card); border: 1px solid var(--border);
   padding: 1.25rem; border-radius: 12px;
@@ -173,9 +168,23 @@ h2 { margin-bottom: 1rem; }
 .card p { color: var(--muted); }
 .card .icon { font-size: 1.5rem; display: block; margin-bottom: 0.4rem; }
 .card-link { margin-top: 0.6rem; font-weight: 600; }
+.card.wide { grid-column: 1 / -1; }
 blockquote.card footer { padding: 0.75rem 0 0; text-align: left; color: var(--muted); font-size: 0.9rem; }
 
-/* Credentials */
+.sample-note { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; }
+.sample-tag {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .list { list-style: none; display: grid; gap: 0.75rem; }
 .list li {
   background: var(--card); border: 1px solid var(--border);
@@ -184,7 +193,6 @@ blockquote.card footer { padding: 0.75rem 0 0; text-align: left; color: var(--mu
 }
 .list li span { color: var(--muted); font-size: 0.9rem; }
 
-/* Tools: description sits below the tool name */
 .tool-list { list-style: none; display: grid; gap: 1rem; }
 .tool-list li {
   display: flex;
@@ -198,7 +206,6 @@ blockquote.card footer { padding: 0.75rem 0 0; text-align: left; color: var(--mu
 }
 .tool-use { color: var(--muted); font-size: 0.9rem; padding-left: 0.25rem; }
 
-/* Steps */
 .steps { display: grid; gap: 1rem; }
 .step { display: flex; gap: 1rem; align-items: flex-start; }
 .step p { color: var(--muted); }
@@ -208,7 +215,6 @@ blockquote.card footer { padding: 0.75rem 0 0; text-align: left; color: var(--mu
   display: grid; place-items: center; font-weight: 700;
 }
 
-/* FAQ */
 .faq { display: grid; gap: 0.6rem; }
 .faq details {
   background: var(--card); border: 1px solid var(--border);
@@ -217,7 +223,7 @@ blockquote.card footer { padding: 0.75rem 0 0; text-align: left; color: var(--mu
 .faq summary { cursor: pointer; font-weight: 600; }
 .faq details p { color: var(--muted); margin-top: 0.6rem; }
 
-/* Contact form */
+.reply-note { color: var(--muted); font-size: 0.95rem; margin: -0.5rem 0 1.25rem; }
 .form { display: grid; gap: 0.9rem; max-width: 520px; }
 .form label { display: grid; gap: 0.3rem; font-weight: 600; font-size: 0.95rem; }
 .form input,
@@ -231,10 +237,8 @@ blockquote.card footer { padding: 0.75rem 0 0; text-align: left; color: var(--mu
 .form-status { min-height: 1.5rem; font-size: 0.95rem; color: var(--muted); }
 .form .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-/* Footer */
 footer { text-align: center; color: var(--muted); padding: 2rem; font-size: 0.85rem; }
 
-/* Slack screenshots in sample cards */
 .shots { display: grid; gap: 0.75rem; margin-top: 1rem; }
 .shots img {
   display: block;
@@ -243,14 +247,16 @@ footer { text-align: center; color: var(--muted); padding: 2rem; font-size: 0.85
   border-radius: 8px;
   border: 1px solid var(--border);
 }
+.card.wide .shots { grid-template-columns: 1fr; }
+@media (min-width: 640px) {
+  .card.wide .shots { grid-template-columns: repeat(3, 1fr); }
+}
 
-/* Starter packages */
 .pkg-hours { color: var(--accent); font-weight: 600; margin-bottom: 0.4rem; }
 .pkg-list { margin: 0.75rem 0 0 1.1rem; color: var(--muted); }
 .pkg-list li { margin-bottom: 0.25rem; }
 .pkg-cta { margin-top: 1.25rem; }
 
-/* Back to top button */
 .to-top {
   position: fixed;
   right: 1rem;
